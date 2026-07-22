@@ -410,6 +410,15 @@ class CartManager
             }
         }
 
+        if (!empty($request['shade_id'])) {
+            $shade = \App\Models\ProductShade::find($request['shade_id']);
+            if ($shade && $shade->product_id == $product['id']) {
+                $shadePart = 'Shade: ' . $shade->name;
+                $string = $string ? $string . ' | ' . $shadePart : $shadePart;
+                $variations['shade'] = $shade->name;
+            }
+        }
+
         if (!($request['buy_now'])) {
             if ($request['shipping_method_exist'] && $request->has('product_variation_code') && $request['product_variation_code']) {
                 $string = str_replace(' ', '', $request['product_variation_code']);

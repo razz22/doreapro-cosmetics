@@ -437,7 +437,7 @@
             @endif
 
             @if(Helpers::module_permission_check('promotion_management'))
-                <li class="nav-item nav-item_title {{ (Request::is('admin/banner*') || (Request::is('admin/coupon*')) || (Request::is('admin/notification*')) || (Request::is('admin/deal*'))) ? 'scroll-here' : '' }}">
+                <li class="nav-item nav-item_title {{ (Request::is('admin/banner*') || Request::is('admin/bestseller*') || (Request::is('admin/coupon*')) || (Request::is('admin/notification*')) || (Request::is('admin/deal*'))) ? 'scroll-here' : '' }}">
                     <small class="nav-subtitle" title="">{{ translate('promotion_management') }}</small>
                 </li>
                 <li>
@@ -446,6 +446,56 @@
                         <i class="fi fi-sr-pennant"></i>
                         <span class="aside-mini-hidden-element text-truncate flex-grow-1">
                             {{ translate('banner_Setup') }}
+                        </span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-link {{ Request::is('admin/bestseller*') ? 'active' : '' }}"
+                       href="{{ route('admin.bestseller.list') }}" title="{{ translate('bestseller_setup') }}">
+                        <i class="fi fi-sr-star"></i>
+                        <span class="aside-mini-hidden-element text-truncate flex-grow-1">
+                            {{ translate('bestseller_setup') }}
+                        </span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-link {{ Request::is('admin/our-story*') ? 'active' : '' }}"
+                       href="{{ route('admin.our-story.index') }}" title="{{ translate('our_story_setup') }}">
+                        <i class="fi fi-sr-book-open-cover"></i>
+                        <span class="aside-mini-hidden-element text-truncate flex-grow-1">
+                            {{ translate('our_story_setup') }}
+                        </span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-link {{ Request::is('admin/shop-by-category*') ? 'active' : '' }}"
+                       href="{{ route('admin.shop-by-category.index') }}" title="{{ translate('shop_by_category_setup') }}">
+                        <i class="fi fi-sr-shop"></i>
+                        <span class="aside-mini-hidden-element text-truncate flex-grow-1">
+                            {{ translate('shop_by_category') }}
+                        </span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-link {{ Request::is('admin/product-showcase*') ? 'active' : '' }}"
+                       href="{{ route('admin.product-showcase.index') }}" title="{{ translate('product_showcase_setup') }}">
+                        <i class="fi fi-sr-layout-fluid"></i>
+                        <span class="aside-mini-hidden-element text-truncate flex-grow-1">
+                            {{ translate('product_showcase') }}
+                        </span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-link {{ Request::is('admin/instagram-gallery*') ? 'active' : '' }}"
+                       href="{{ route('admin.instagram-gallery.index') }}" title="{{ translate('instagram_gallery_setup') }}">
+                        <i class="fi fi-sr-camera"></i>
+                        <span class="aside-mini-hidden-element text-truncate flex-grow-1">
+                            {{ translate('instagram_gallery') }}
                         </span>
                     </a>
                 </li>

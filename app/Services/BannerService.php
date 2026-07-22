@@ -25,6 +25,11 @@ class BannerService
             'sub_title' => $request['sub_title'],
             'button_text' => $request['button_text'],
             'background_color' => $request['background_color'],
+            'heading' => $request['heading'],
+            'heading_color' => $request['heading_color'],
+            'button_redirect_url' => $request['button_redirect_url'],
+            'button_bg_color' => $request['button_bg_color'],
+            'button_text_color' => $request['button_text_color'],
             'url' => $bannerUrl,
             'photo' => $imageName,
         ];

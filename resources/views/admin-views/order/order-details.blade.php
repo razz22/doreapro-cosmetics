@@ -199,6 +199,24 @@
                                                                 {{$detail['variant']}}
                                                             </div>
                                                         @endif
+                                                        <?php
+                                                            $orderVariations = is_array($detail->variation) ? $detail->variation : json_decode($detail->variation, true);
+                                                            $orderedShade = $orderVariations['shade'] ?? null;
+                                                            $shadeColorCode = null;
+                                                            if ($orderedShade && $detail->product_id) {
+                                                                $matchedShade = \App\Models\ProductShade::where('product_id', $detail->product_id)->where('name', $orderedShade)->first();
+                                                                $shadeColorCode = $matchedShade?->color_code;
+                                                            }
+                                                        ?>
+                                                        @if($orderedShade)
+                                                            <div class="d-flex align-items-center gap-1 mt-1">
+                                                                <strong>{{ translate('Shade') }} :</strong>
+                                                                @if($shadeColorCode)
+                                                                    <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:{{ $shadeColorCode }};border:1px solid #ccc;flex-shrink:0;"></span>
+                                                                @endif
+                                                                <span>{{ $orderedShade }}</span>
+                                                            </div>
+                                                        @endif
                                                     </div>
                                                 </div>
 

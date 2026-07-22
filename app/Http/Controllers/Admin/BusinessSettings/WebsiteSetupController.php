@@ -129,4 +129,19 @@ class WebsiteSetupController extends BaseController
         return back();
     }
 
+    public function removeLoaderGif(): RedirectResponse
+    {
+        $loaderGif = $this->businessSettingRepo->getFirstWhere(params: ['type' => 'loader_gif']);
+        if ($loaderGif) {
+            $value = is_array($loaderGif['value']) ? $loaderGif['value'] : json_decode($loaderGif['value'], true);
+            $imageName = $value['image_name'] ?? $loaderGif['value'];
+            if ($imageName) {
+                $this->deleteFile('company/' . $imageName);
+            }
+            $this->businessSettingRepo->updateWhere(params: ['type' => 'loader_gif'], data: ['value' => json_encode(['image_name' => '', 'storage' => config('filesystems.disks.default') ?? 'public'])]);
+        }
+        ToastMagic::success(translate('Loader_GIF_removed_successfully'));
+        return back();
+    }
+
 }

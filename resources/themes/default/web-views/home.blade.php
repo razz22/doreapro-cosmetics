@@ -23,12 +23,23 @@
         @php($decimalPointSettings = !empty(getWebConfig(name: 'decimal_point_settings')) ? getWebConfig(name: 'decimal_point_settings') : 0)
 
         @include('web-views.partials._home-top-slider',['bannerTypeMainBanner'=>$bannerTypeMainBanner])
+
+        @include('web-views.partials._bestsellers-carousel')
+
+        @include('web-views.partials._our-story')
+
+        @include('web-views.partials._shop-by-category')
+
+        @include('web-views.partials._product-showcase')
+
+        @include('web-views.partials._instagram-gallery')
+
         @if ($flashDeal['flashDeal'] && $flashDeal['flashDealProducts'] && count($flashDeal['flashDealProducts']) > 0)
             @include('web-views.partials._flash-deal', ['decimal_point_settings'=>$decimalPointSettings])
         @endif
 
 
-        @include('web-views.partials._category-section-home')
+        {{-- @include('web-views.partials._category-section-home') --}}
 
         
         @if ($featuredProductsList->count() > 0 )
@@ -178,7 +189,7 @@
             </div>
         @endif
 
-        @if($web_config['brand_setting'] && $brands->count() > 0)
+        {{-- @if($web_config['brand_setting'] && $brands->count() > 0)
             <section class="container rtl">
 
                 <div class="section-header align-items-center mb-1">
@@ -211,7 +222,7 @@
                     </div>
                 </div>
             </section>
-        @endif
+        @endif --}}
 
         @if ($homeCategories->count() > 0)
             @foreach($homeCategories as $category)
@@ -231,5 +242,54 @@
 @push('script')
     <script src="{{theme_asset(path: 'public/assets/front-end/js/owl.carousel.min.js')}}"></script>
     <script src="{{ theme_asset(path: 'public/assets/front-end/js/home.js') }}"></script>
+    <script>
+        $(document).ready(function () {
+            var directionFromSession = $("#direction-from-session").data("value") === 'rtl';
+            $(".bestsellers-carousel").owlCarousel({
+                loop: {{ isset($adminBestsellerProducts) && $adminBestsellerProducts->count() > 4 ? 'true' : 'false' }},
+                autoplay: true,
+                autoplayTimeout: 4000,
+                autoplayHoverPause: true,
+                margin: 16,
+                nav: true,
+                navText: directionFromSession
+                    ? ["<i class='czi-arrow-right'></i>", "<i class='czi-arrow-left'></i>"]
+                    : ["<i class='czi-arrow-left'></i>", "<i class='czi-arrow-right'></i>"],
+                dots: true,
+                rtl: directionFromSession,
+                responsive: {
+                    0:    { items: 1.3 },
+                    480:  { items: 2.1 },
+                    768:  { items: 3 },
+                    992:  { items: 4 },
+                    1200: { items: 4.5 },
+                },
+            });
+        });
+
+        // Instagram / Dior + You gallery carousel
+        var $igCarousel = $(".ig-gallery-carousel");
+        if ($igCarousel.length) {
+            $igCarousel.owlCarousel({
+                loop: true,
+                autoplay: true,
+                autoplayTimeout: 3000,
+                autoplayHoverPause: true,
+                margin: 0,
+                nav: false,
+                dots: false,
+                rtl: directionFromSession,
+                responsive: {
+                    0:   { items: 1.4 },
+                    480: { items: 2.2 },
+                    768: { items: 3.1 },
+                    992: { items: 4 },
+                },
+            });
+
+            $('#ig-next').on('click', function () { $igCarousel.trigger('next.owl.carousel'); });
+            $('#ig-prev').on('click', function () { $igCarousel.trigger('prev.owl.carousel'); });
+        }
+    </script>
 @endpush
 

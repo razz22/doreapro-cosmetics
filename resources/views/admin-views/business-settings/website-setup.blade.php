@@ -255,6 +255,11 @@
                                                                         <button type="button" class="btn btn-outline-info icon-btn edit_btn">
                                                                             <i class="fi fi-rr-camera"></i>
                                                                         </button>
+                                                                        @if(!empty($businessSetting['loader_gif']['path']))
+                                                                            <button type="button" class="btn btn-outline-danger icon-btn delete-data" data-id="remove-loader-gif-form">
+                                                                                <i class="fi fi-rr-trash"></i>
+                                                                            </button>
+                                                                        @endif
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -429,6 +434,13 @@
                 </div>
             </div>
         </form>
+
+        @if(!empty($businessSetting['loader_gif']['path']))
+            <form id="remove-loader-gif-form" action="{{ route('admin.business-settings.website-setup.remove-loader-gif') }}" method="POST" class="d-none">
+                @csrf
+                @method('DELETE')
+            </form>
+        @endif
     </div>
     @include("layouts.admin.partials.offcanvas._website-setup")
 @endsection

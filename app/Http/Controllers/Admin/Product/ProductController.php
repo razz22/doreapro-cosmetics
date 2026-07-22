@@ -30,6 +30,7 @@ use App\Events\ProductRequestStatusUpdateEvent;
 use App\Exports\ProductListExport;
 use App\Exports\RestockProductListExport;
 use App\Http\Controllers\BaseController;
+use App\Models\ProductShade;
 use App\Http\Requests\Admin\ProductDenyRequest;
 use App\Http\Requests\ProductAddRequest;
 use App\Http\Requests\ProductUpdateRequest;
@@ -199,6 +200,8 @@ class ProductController extends BaseController
             taxIds: $request['tax_ids'] ?? []
         );
 
+        $this->saveProductShades(request: $request, productId: $savedProduct->id);
+
         updateSetupGuideCacheKey(key: 'add_new_product', panel: 'admin');
         ToastMagic::success(translate('product_added_successfully'));
         return redirect()->route('admin.products.list', ['in_house']);
@@ -312,9 +315,61 @@ class ProductController extends BaseController
             oldTaxIds: $taxVatIds
         );
 
+        $this->saveProductShades(request: $request, productId: $product['id']);
+
         updateSetupGuideCacheKey(key: 'add_new_product', panel: 'admin');
         ToastMagic::success(translate('product_updated_successfully'));
         return redirect()->route('admin.products.view', ['addedBy' => $product['added_by'], 'id' => $product['id']]);
+    }
+
+    private function saveProductShades(object $request, int $productId): void
+    {
+        $names = $request->input('shade_names', []);
+        $colors = $request->input('shade_colors', []);
+        $colorTexts = $request->input('shade_color_texts', []);
+        $existingImages = $request->input('shade_existing_images', []);
+        $ids = $request->input('shade_ids', []);
+        $files = $request->file('shade_images', []);
+        $storage = config('filesystems.disks.default') ?? 'public';
+
+        $savedIds = [];
+        foreach ($names as $i => $name) {
+            if (empty(trim($name))) {
+                continue;
+            }
+            $colorCode = !empty($colorTexts[$i]) ? $colorTexts[$i] : ($colors[$i] ?? '#000000');
+            $imageName = $existingImages[$i] ?? null;
+
+            if (!empty($files[$i])) {
+                $imageName = $this->upload(dir: 'product/shades/', format: 'webp', image: $files[$i]);
+            }
+
+            $shadeId = $ids[$i] ?? null;
+            $data = [
+                'product_id' => $productId,
+                'name'       => $name,
+                'color_code' => $colorCode,
+                'image'      => $imageName,
+                'storage'    => $storage,
+                'sort_order' => $i,
+            ];
+
+            if ($shadeId) {
+                $shade = ProductShade::find($shadeId);
+                if ($shade && $shade->product_id == $productId) {
+                    $shade->update($data);
+                    $savedIds[] = $shade->id;
+                    continue;
+                }
+            }
+            $shade = ProductShade::create($data);
+            $savedIds[] = $shade->id;
+        }
+
+        // Remove shades that were deleted in the form
+        ProductShade::where('product_id', $productId)
+            ->when(!empty($savedIds), fn($q) => $q->whereNotIn('id', $savedIds))
+            ->delete();
     }
 
     public function updateStockClearanceProduct($product): void

@@ -52,6 +52,11 @@ class Banner extends Model
         'sub_title',
         'button_text',
         'background_color',
+        'heading',
+        'heading_color',
+        'button_redirect_url',
+        'button_bg_color',
+        'button_text_color',
     ];
 
     protected $appends = ['photo_full_url'];

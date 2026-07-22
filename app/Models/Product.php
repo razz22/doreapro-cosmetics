@@ -226,6 +226,11 @@ class Product extends Model
         return $this->hasMany(ProductStock::class);
     }
 
+    public function shades(): HasMany
+    {
+        return $this->hasMany(ProductShade::class)->orderBy('sort_order');
+    }
+
     public function clearanceSale(): HasOne
     {
         return $this->hasOne(StockClearanceProduct::class, 'product_id');

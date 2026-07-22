@@ -63,7 +63,7 @@ class ProductDetailsController extends Controller
         $product = $this->productRepo->getWebFirstWhereActive(
             params: ['slug' => $slug, 'customer_id' => Auth::guard('customer')->user()->id ?? 0],
             relations: ['seoInfo', 'digitalVariation' => 'digitalVariation', 'reviews', 'seller.shop', 'digitalProductAuthors.author',
-                'digitalProductPublishingHouse.publishingHouse', 'clearanceSale' => 'clearanceSale']
+                'digitalProductPublishingHouse.publishingHouse', 'clearanceSale' => 'clearanceSale', 'shades']
         );
 
         if ($product) {

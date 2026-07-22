@@ -3,23 +3,19 @@
 <div class="product-single-hover style--card">
     <div class="overflow-hidden position-relative">
         <div class="inline_product clickable d-flex justify-content-center">
+
+            {{-- Discount badge --}}
             @if(getProductPriceByType(product: $product, type: 'discount', result: 'value') > 0)
-                <div class="d-flex">
-                    <span class="for-discount-value p-1 pl-2 pr-2 font-bold fs-13">
-                        <span class="direction-ltr d-block">
-                            -{{ getProductPriceByType(product: $product, type: 'discount', result: 'string') }}
-                        </span>
+                <span class="for-discount-value p-1 pl-2 pr-2 font-bold fs-13">
+                    <span class="direction-ltr d-block">
+                        -{{ getProductPriceByType(product: $product, type: 'discount', result: 'string') }}
                     </span>
-                </div>
-            @else
-                <div class="d-flex justify-content-end">
-                    <span class="for-discount-value-null"></span>
-                </div>
+                </span>
             @endif
 
-            <div class="d-flex pb-0">
-                <a href="{{route('product',$product->slug)}}" class="w-100 rounded">
-                    <img alt="" class="border border-black-50"
+            <div class="d-flex pb-0 w-100">
+                <a href="{{ route('product', $product->slug) }}" class="w-100 d-block">
+                    <img alt="{{ $product->name }}"
                          src="{{ getStorageImages(path: $product->thumbnail_full_url, type: 'product') }}">
                 </a>
             </div>
@@ -28,11 +24,11 @@
                 <div class="d-none d-md-flex gap-2 align-items-center quick-view-tag">
                     @if($product->product_type == 'digital')
                         <div class="bg-white btn-circle" style="--size: 26px" data-toggle="tooltip" title="{{ translate('Digital_Product') }}" data-placement="left">
-                            <img class="h-16px aspect-1 svg" src="{{theme_asset(path: "public/assets/front-end/img/icons/digital-product.svg")}}" alt="">
+                            <img class="h-16px aspect-1 svg" src="{{ theme_asset(path: 'public/assets/front-end/img/icons/digital-product.svg') }}" alt="">
                         </div>
                     @else
                         <div class="bg-white btn-circle" style="--size: 26px" data-toggle="tooltip" title="{{ translate('Physical_Product') }}" data-placement="left">
-                            <img class="h-16px aspect-1 svg" src="{{ theme_asset(path: "public/assets/front-end/img/icons/physical-product.svg") }}" alt="">
+                            <img class="h-16px aspect-1 svg" src="{{ theme_asset(path: 'public/assets/front-end/img/icons/physical-product.svg') }}" alt="">
                         </div>
                     @endif
                 </div>
@@ -42,18 +38,18 @@
             </div>
 
             @if($product->product_type == 'physical' && $product->current_stock <= 0)
-                <span class="out_fo_stock">{{translate('out_of_stock')}}</span>
+                <span class="out_fo_stock">{{ translate('out_of_stock') }}</span>
             @endif
         </div>
 
         <div class="single-product-details">
-            <h3 class="text-center mb-0 letter-spacing-0">
-                <a href="{{route('product',$product->slug)}}" class="fw-semibold">
+            <h3 class="mb-1 letter-spacing-0">
+                <a href="{{ route('product', $product->slug) }}" class="fw-semibold">
                     {{ $product['name'] }}
                 </a>
             </h3>
-            <div class="justify-content-between text-center mb-1">
-                <h4 class="product-price text-center d-flex flex-wrap justify-content-center align-items-center gap-8 mb-0 letter-spacing-0">
+            <div class="mb-1">
+                <h4 class="product-price d-flex flex-wrap gap-8 align-items-center row-gap-0 mb-0 letter-spacing-0">
                     @if(getProductPriceByType(product: $product, type: 'discount', result: 'value') > 0)
                         <del class="category-single-product-price fs-18 fw-bold">
                             {{ webCurrencyConverter(amount: $product->unit_price) }}
@@ -62,65 +58,49 @@
                     <span class="text-accent text-dark fs-22">
                         {{ getProductPriceByType(product: $product, type: 'discounted_unit_price', result: 'string') }}
                     </span>
-                    
                 </h4>
             </div>
-            @if($overallRating[0] != 0 )
-                <div class="rating-show justify-content-between text-center mt-1">
+            @if($overallRating[0] != 0)
+                <div class="rating-show mb-1">
                     <span class="d-inline-block font-size-sm text-body">
-                        @for($inc=1;$inc<=5;$inc++)
-                            @if ($inc <= (int)$overallRating[0])
+                        @for($inc = 1; $inc <= 5; $inc++)
+                            @if($inc <= (int)$overallRating[0])
                                 <i class="tio-star text-warning"></i>
-                            @elseif ($overallRating[0] != 0 && $inc <= (int)$overallRating[0] + 1.1 && $overallRating[0] > ((int)$overallRating[0]))
+                            @elseif($overallRating[0] != 0 && $inc <= (int)$overallRating[0] + 1.1 && $overallRating[0] > (int)$overallRating[0])
                                 <i class="tio-star-half text-warning"></i>
                             @else
                                 <i class="tio-star-outlined text-warning"></i>
                             @endif
                         @endfor
-                        <label class="badge-style">( {{ count($product->reviews) }} )</label>
+                        <label class="badge-style">{{ count($product->reviews) }} {{ translate('reviews') }}</label>
                     </span>
                 </div>
             @endif
-            
+
             {{-- Action Buttons --}}
             <div class="mt-3">
                 <form class="addToCartDynamicForm add-to-cart-form-{{ $product->id }}" data-product-id="{{ $product->id }}">
                     @csrf
                     <input type="hidden" name="id" value="{{ $product->id }}">
                     <input type="hidden" name="quantity" value="1">
-                    
-                    @php($guestCheckout = getWebConfig(name: 'guest_checkout'))
-                    
                     <div class="d-flex gap-2 align-items-center">
                         @if(($product->added_by == 'admin' && (checkVendorAbility(type: 'inhouse', status: 'temporary_close') || checkVendorAbility(type: 'inhouse', status: 'vacation_status'))) || ($product->added_by == 'seller' && (checkVendorAbility(type: 'vendor', status: 'temporary_close', vendor: $product->seller->shop) || checkVendorAbility(type: 'vendor', status: 'vacation_status', vendor: $product->seller->shop))))
-                            <button class="btn btn-secondary btn-sm flex-grow-1" type="button" disabled>
-                                {{translate('buy_now')}}
-                            </button>
-                            
-                            <button class="btn btn--primary btn-sm flex-grow-1" type="button" disabled>
-                                {{translate('add_to_cart')}}
-                            </button>
+                            <button class="btn btn-secondary btn-sm flex-grow-1" type="button" disabled>{{ translate('buy_now') }}</button>
+                            <button class="btn btn--primary btn-sm flex-grow-1" type="button" disabled>{{ translate('add_to_cart') }}</button>
                         @else
                             @if($product->product_type == 'physical' && $product->current_stock <= 0)
-                                <button class="btn btn-secondary btn-sm flex-grow-1" type="button" disabled>
-                                    {{translate('out_of_stock')}}
-                                </button>
+                                <button class="btn btn-secondary btn-sm flex-grow-1" type="button" disabled>{{ translate('out_of_stock') }}</button>
                             @else
-                                <button class="btn btn-secondary btn-sm flex-grow-1 product-buy-now-button"
-                                        type="button"
+                                <button class="btn btn-secondary btn-sm flex-grow-1 product-buy-now-button" type="button"
                                         data-form=".add-to-cart-form-{{ $product->id }}"
-                                        data-auth="{{( getWebConfig(name: 'guest_checkout') == 1 || Auth::guard('customer')->check() ? 'true':'false')}}"
-                                        data-route="{{ route('shop-cart') }}"
-                                >
-                                    {{translate('buy_now')}}
+                                        data-auth="{{ getWebConfig(name: 'guest_checkout') == 1 || Auth::guard('customer')->check() ? 'true' : 'false' }}"
+                                        data-route="{{ route('shop-cart') }}">
+                                    {{ translate('buy_now') }}
                                 </button>
-                                
-                                <button class="btn btn--primary btn-sm flex-grow-1 product-add-to-cart-button"
-                                        type="button"
+                                <button class="btn btn--primary btn-sm flex-grow-1 product-add-to-cart-button" type="button"
                                         data-form=".add-to-cart-form-{{ $product->id }}"
                                         data-update="{{ translate('update_cart') }}"
-                                        data-add="{{ translate('add_to_cart') }}"
-                                >
+                                        data-add="{{ translate('add_to_cart') }}">
                                     {{ translate('add_to_cart') }}
                                 </button>
                             @endif

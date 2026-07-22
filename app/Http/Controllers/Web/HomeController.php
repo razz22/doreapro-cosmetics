@@ -10,6 +10,11 @@ use App\Utils\CategoryManager;
 use App\Utils\Helpers;
 use App\Http\Controllers\Controller;
 use App\Models\Banner;
+use App\Models\BestsellerProduct;
+use App\Models\OurStory;
+use App\Models\ShopByCategoryItem;
+use App\Models\ProductShowcaseItem;
+use App\Models\InstagramGalleryItem;
 use App\Models\Category;
 use App\Models\Coupon;
 use App\Models\DealOfTheDay;
@@ -53,6 +58,22 @@ class HomeController extends Controller
         };
     }
 
+    private function getBestsellerProductsList(): \Illuminate\Support\Collection
+    {
+        return \Illuminate\Support\Facades\Cache::remember(CACHE_FOR_BESTSELLER_PRODUCTS_LIST, CACHE_FOR_3_HOURS, function () {
+            return BestsellerProduct::with(['product' => function ($q) {
+                $q->active()->with(['reviews', 'clearanceSale' => function ($q) {
+                    $q->active();
+                }]);
+            }])
+                ->orderBy('sort_order')
+                ->get()
+                ->filter(fn($item) => $item->product !== null)
+                ->map(fn($item) => $item->product)
+                ->values();
+        });
+    }
+
     public function default_theme(): View
     {
         $brands = $this->cachePriorityWiseBrandList();
@@ -92,11 +113,33 @@ class HomeController extends Controller
             ->where('products.status', 1)
             ->where('deal_of_the_days.status', 1)
             ->first();
+
+        $adminBestsellerProducts = $this->getBestsellerProductsList();
+
+        $ourStory = \Illuminate\Support\Facades\Cache::remember('cache_our_story_section', CACHE_FOR_3_HOURS, function () {
+            return OurStory::with('category')->where('status', 1)->first();
+        });
+
+        $shopByCategoryItems = \Illuminate\Support\Facades\Cache::remember('cache_shop_by_category_items', CACHE_FOR_3_HOURS, function () {
+            return ShopByCategoryItem::with('category')->orderBy('sort_order')->get();
+        });
+
+        $productShowcaseItems = \Illuminate\Support\Facades\Cache::remember('cache_product_showcase_items', CACHE_FOR_3_HOURS, function () {
+            return ProductShowcaseItem::with(['product' => function ($q) {
+                $q->active()->with(['reviews', 'shades']);
+            }])->orderBy('sort_order')->get();
+        });
+
+        $instagramGalleryItems = \Illuminate\Support\Facades\Cache::remember('cache_instagram_gallery_items', CACHE_FOR_3_HOURS, function () {
+            return InstagramGalleryItem::orderBy('sort_order')->get();
+        });
+
         return view(VIEW_FILE_NAMES['home'],
             compact(
                 'flashDeal', 'featuredProductsList', 'topRatedProducts', 'bestSellProduct', 'latestProductsList', 'categories', 'brands',
                 'dealOfTheDay', 'topVendorsList', 'homeCategories', 'bannerTypeMainBanner', 'bannerTypeMainSectionBanner',
-                'current_date', 'recommendedProduct', 'bannerTypeFooterBanner', 'newArrivalProducts', 'clearanceSaleProducts'
+                'current_date', 'recommendedProduct', 'bannerTypeFooterBanner', 'newArrivalProducts', 'clearanceSaleProducts',
+                'adminBestsellerProducts', 'ourStory', 'shopByCategoryItems', 'productShowcaseItems', 'instagramGalleryItems'
             )
         );
     }

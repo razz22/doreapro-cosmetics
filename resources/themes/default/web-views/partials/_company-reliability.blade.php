@@ -1,5 +1,5 @@
 @if(count($companyReliability) > 0)
-<div class="container rtl pb-4 px-0 px-md-3">
+{{-- <div class="container rtl pb-4 px-0 px-md-3">
     <div class="shipping-policy-web">
         <div class="footer-top-slider owl-theme owl-carousel">
             @foreach ($companyReliability as $key=>$value)
@@ -20,5 +20,5 @@
             @endforeach
         </div>
     </div>
-</div>
+</div> --}}
 @endif

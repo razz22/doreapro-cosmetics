@@ -227,22 +227,22 @@ $(document).ready(function () {
                     items: 1.2,
                 },
                 375: {
-                    items: 1.4,
+                    items: 1.5,
                 },
-                425: {
+                480: {
                     items: 2,
                 },
-                576: {
-                    items: 3,
+                640: {
+                    items: 2.5,
                 },
                 768: {
-                    items: 4,
+                    items: 3,
                 },
                 992: {
-                    items: 5,
+                    items: 4,
                 },
                 1200: {
-                    items: 6,
+                    items: 4,
                 },
             },
             onInitialized: checkNavigationButtons,

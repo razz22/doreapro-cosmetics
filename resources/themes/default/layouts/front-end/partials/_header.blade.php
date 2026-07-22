@@ -8,8 +8,8 @@
     </div>
 @endif
 
-<header class="rtl __inline-10">
-    <div class="topbar">
+<header class="rtl __inline-10 {{ request()->is('/') ? 'home-minimal-header' : '' }}">
+    {{-- <div class="topbar">
         <div class="container">
             <div>
                 <div class="topbar-text dropdown d-md-none ms-auto">
@@ -88,7 +88,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 
     <div class="navbar-sticky bg-light mobile-head">
         <div class="navbar navbar-expand-md navbar-light">

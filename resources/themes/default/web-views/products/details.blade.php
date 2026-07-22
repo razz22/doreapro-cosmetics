@@ -17,6 +17,11 @@
                             <div class="row g-3">
                                 <div class="col-lg-5 col-md-4">
                                     <div class="pd-img-wrap position-relative">
+                                        @if($product->shades->count() > 0)
+                                        <div id="shade-preview-overlay" style="display:none;position:absolute;top:0;left:0;width:100%;z-index:20;background:#fff;border-radius:inherit;aspect-ratio:1/1;overflow:hidden;">
+                                            <img id="shade-preview-img" src="" alt="" style="width:100%;height:100%;object-fit:contain;">
+                                        </div>
+                                        @endif
                                         <div class="swiper-container quickviewSlider2 border rounded aspect-1">
                                             <div class="swiper-wrapper">
                                                 @php
@@ -220,8 +225,31 @@
 
                                             @csrf
                                             <input type="hidden" name="id" value="{{ $product->id }}">
+                                            <input type="hidden" name="shade_id" id="selected-shade-id" value="">
                                             <div
                                                 class="position-relative">
+                                                @if($product->shades->count() > 0)
+                                                    <div class="d-flex align-items-start gap-3 my-3">
+                                                        <div class="product-description-label m-0 text-dark pt-1">
+                                                            {{ translate('Shade') }}
+                                                        </div>
+                                                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                                                            @foreach($product->shades as $shade)
+                                                                <button type="button"
+                                                                    class="shade-swatch-btn border-0 rounded-circle shadow-sm"
+                                                                    style="background:{{ $shade->color_code }};width:32px;height:32px;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:outline .15s;"
+                                                                    data-shade-id="{{ $shade->id }}"
+                                                                    data-shade-image="{{ $shade->image_full_url }}"
+                                                                    data-shade-color="{{ $shade->color_code }}"
+                                                                    title="{{ $shade->name }}"
+                                                                    aria-label="{{ $shade->name }}">
+                                                                </button>
+                                                            @endforeach
+                                                            <span class="selected-shade-name text-muted fs-13 ms-1"></span>
+                                                        </div>
+                                                    </div>
+                                                @endif
+
                                                 @if (count(json_decode($product->colors)) > 0)
                                                     <div class="d-flex align-items-center gap-3 my-2">
                                                         <div class="product-description-label m-0 text-dark">
@@ -1064,6 +1092,58 @@
         });
     </script>
     <script src="{{ theme_asset(path: 'public/assets/front-end/js/product-details.js') }}"></script>
+    <script>
+    (function () {
+        var overlay    = document.getElementById('shade-preview-overlay');
+        var overlayImg = document.getElementById('shade-preview-img');
+        var nameLabel  = document.querySelector('.selected-shade-name');
+        var swatchBtns = document.querySelectorAll('.shade-swatch-btn');
+
+        if (!overlay || !swatchBtns.length) return;
+
+        var shadeInput = document.getElementById('selected-shade-id');
+
+        function clearShade() {
+            overlay.style.display = 'none';
+            overlayImg.setAttribute('src', '');
+            if (nameLabel) nameLabel.textContent = '';
+            if (shadeInput) shadeInput.value = '';
+            swatchBtns.forEach(function (b) {
+                b.style.outline = '2px solid transparent';
+            });
+        }
+
+        swatchBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var imgUrl  = this.getAttribute('data-shade-image');
+                var color   = this.getAttribute('data-shade-color');
+                var label   = this.getAttribute('title');
+                var shadeId = this.getAttribute('data-shade-id');
+
+                // Toggle off if same shade clicked again
+                if (overlay.style.display === 'block' && overlayImg.getAttribute('src') === imgUrl) {
+                    clearShade();
+                    return;
+                }
+
+                swatchBtns.forEach(function (b) { b.style.outline = '2px solid transparent'; });
+                this.style.outline = '2px solid ' + color;
+                if (nameLabel) nameLabel.textContent = label;
+                if (shadeInput) shadeInput.value = shadeId;
+
+                overlayImg.setAttribute('src', imgUrl);
+                overlay.style.display = 'block';
+            });
+        });
+
+        // Hide shade overlay when any thumbnail is clicked
+        document.querySelectorAll('.quickviewSliderThumb2 .swiper-slide').forEach(function (thumb) {
+            thumb.addEventListener('click', function () {
+                clearShade();
+            });
+        });
+    })();
+    </script>
     <script type="text/javascript" async="async"
             src="https://platform-api.sharethis.com/js/sharethis.js#property=5f55f75bde227f0012147049&product=sticky-share-buttons"></script>
 @endpush

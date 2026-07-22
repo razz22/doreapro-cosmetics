@@ -1206,6 +1206,7 @@ const CACHE_FOR_HOME_PAGE_JUST_FOR_YOU_PRODUCT_LIST = 'cache_for_home_page_just_
 const CACHE_FOR_HOME_PAGE_LATEST_PRODUCT_LIST = 'cache_for_home_page_latest_product_list';
 const CACHE_FOR_HOME_PAGE_TOP_RATED_PRODUCT_LIST = 'cache_for_home_page_top_rated_product_list';
 const CACHE_FOR_HOME_PAGE_BEST_SELL_PRODUCT_LIST = 'cache_for_home_page_best_sell_product_list';
+const CACHE_FOR_BESTSELLER_PRODUCTS_LIST = 'cache_for_bestseller_products_list';
 const CACHE_FOR_IN_HOUSE_SHIPPING_TYPE = 'cache_for_in_house_shipping_type';
 const CACHE_FOR_BUSINESS_PAGES_LIST = 'cache_for_business_page_list';
 

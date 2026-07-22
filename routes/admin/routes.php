@@ -37,6 +37,11 @@ use App\Http\Controllers\Admin\ThirdParty\PathaoController;
 use App\Http\Controllers\Admin\ThirdParty\RedxController;
 use App\Http\Controllers\Admin\Product\CategoryController;
 use App\Http\Controllers\Admin\Promotion\BannerController;
+use App\Http\Controllers\Admin\Promotion\BestsellerController;
+use App\Http\Controllers\Admin\Promotion\OurStoryController;
+use App\Http\Controllers\Admin\Promotion\ShopByCategoryController;
+use App\Http\Controllers\Admin\Promotion\ProductShowcaseController;
+use App\Http\Controllers\Admin\Promotion\InstagramGalleryController;
 use App\Http\Controllers\Admin\Promotion\CouponController;
 use App\Http\Controllers\Admin\Settings\SiteMapController;
 use App\Http\Controllers\Admin\Customer\CustomerController;
@@ -319,6 +324,58 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
             Route::post('delete', 'delete')->name('delete');
             Route::post('get-sub-category', 'getSubCategory')->name('getSubCategory');
             Route::get('export', 'getExportList')->name('export');
+        });
+    });
+
+    // Shop by Category
+    Route::group(['prefix' => 'shop-by-category', 'as' => 'shop-by-category.', 'middleware' => ['module:promotion_management']], function () {
+        Route::controller(ShopByCategoryController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('store', 'store')->name('store');
+            Route::post('update-image', 'updateImage')->name('update-image');
+            Route::post('delete', 'delete')->name('delete');
+            Route::post('sort-order', 'updateSortOrder')->name('sort-order');
+        });
+    });
+
+    // Our Story
+    Route::group(['prefix' => 'our-story', 'as' => 'our-story.', 'middleware' => ['module:promotion_management']], function () {
+        Route::controller(OurStoryController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('save', 'save')->name('save');
+        });
+    });
+
+    // Bestseller
+    Route::group(['prefix' => 'bestseller', 'as' => 'bestseller.', 'middleware' => ['module:promotion_management']], function () {
+        Route::controller(BestsellerController::class)->group(function () {
+            Route::get('list', 'index')->name('list');
+            Route::post('store', 'store')->name('store');
+            Route::post('delete', 'delete')->name('delete');
+            Route::post('sort-order', 'updateSortOrder')->name('sort-order');
+        });
+    });
+
+    // Product Showcase
+    Route::group(['prefix' => 'product-showcase', 'as' => 'product-showcase.', 'middleware' => ['module:promotion_management']], function () {
+        Route::controller(ProductShowcaseController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('store', 'store')->name('store');
+            Route::post('update-image', 'updateImage')->name('update-image');
+            Route::post('delete', 'delete')->name('delete');
+            Route::post('sort-order', 'updateSortOrder')->name('sort-order');
+        });
+    });
+
+    // Instagram Gallery
+    Route::group(['prefix' => 'instagram-gallery', 'as' => 'instagram-gallery.', 'middleware' => ['module:promotion_management']], function () {
+        Route::controller(InstagramGalleryController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('store', 'store')->name('store');
+            Route::post('update-url', 'updateUrl')->name('update-url');
+            Route::post('update-image', 'updateImage')->name('update-image');
+            Route::post('delete', 'delete')->name('delete');
+            Route::post('sort-order', 'updateSortOrder')->name('sort-order');
         });
     });
 
@@ -971,6 +1028,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
             Route::controller(WebsiteSetupController::class)->group(function () {
                 Route::get('website-setup', 'getView')->name('website-setup');
                 Route::post('website-setup', 'updateWebsiteSetup');
+                Route::delete('website-setup/remove-loader-gif', 'removeLoaderGif')->name('website-setup.remove-loader-gif');
             });
 
             Route::group(['prefix' => 'vendor-settings', 'as' => 'vendor-settings.'], function () {

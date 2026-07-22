@@ -24,6 +24,7 @@
             @include("admin-views.product.add._pricing-others")
             @include("admin-views.product.add._product-variation-setup")
             @include("admin-views.product.add._product-images")
+            @include("admin-views.product.partials._product-shades")
             @include("admin-views.product.add._product-video")
             @include("admin-views.product.add._seo-section")
             @include("admin-views.product.partials.ai-sidebar")
