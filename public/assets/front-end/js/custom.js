@@ -1115,11 +1115,11 @@ function addToCart(
             },
         });
 
-        let existCartItem = $('.product-exist-in-cart-list[name="key"]').val();
+        let existCartItem = $(formSelector).find('.product-exist-in-cart-list[name="key"]').val();
         let redirectToCheckoutValue = redirect_to_checkout.toString();
 
         let formActionUrl = $("#route-cart-add").data("url");
-        if (existCartItem !== "" && !redirect_to_checkout) {
+        if (existCartItem && existCartItem !== "" && !redirect_to_checkout) {
             formActionUrl = $("#route-cart-updateQuantity-guest").data("url");
         }
 
@@ -1232,9 +1232,13 @@ function commonFunctionalityForProductView() {
     });
 
     $(".product-add-to-cart-button").on("click", function () {
-        let parentElement = $(this).closest(".product-cart-option-container");
-        let productCartForm = parentElement.find(".addToCartDynamicForm");
-        addToCart(productCartForm ?? $(".add-to-cart-details-form"));
+        let dataForm = $(this).data("form");
+        let productCartForm = dataForm ? $(dataForm) : $();
+        if (!productCartForm.length) {
+            let parentElement = $(this).closest(".product-cart-option-container");
+            productCartForm = parentElement.find(".addToCartDynamicForm");
+        }
+        addToCart(productCartForm?.length ? productCartForm : $(".add-to-cart-details-form"));
     });
 
     $(".product-action-add-wishlist").on("click", function () {

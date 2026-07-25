@@ -32,8 +32,6 @@
 
         @include('web-views.partials._product-showcase')
 
-        @include('web-views.partials._instagram-gallery')
-
         @if ($flashDeal['flashDeal'] && $flashDeal['flashDealProducts'] && count($flashDeal['flashDealProducts']) > 0)
             @include('web-views.partials._flash-deal', ['decimal_point_settings'=>$decimalPointSettings])
         @endif
@@ -234,6 +232,8 @@
         @if($companyReliability != null)
             @include('web-views.partials._company-reliability')
         @endif
+
+        @include('web-views.partials._instagram-gallery')
     </div>
 
     <span id="direction-from-session" data-value="{{ session()->get('direction') }}"></span>
@@ -258,11 +258,11 @@
                 dots: true,
                 rtl: directionFromSession,
                 responsive: {
-                    0:    { items: 1.3 },
+                    0:    { items: 1 },
                     480:  { items: 2.1 },
                     768:  { items: 3 },
                     992:  { items: 4 },
-                    1200: { items: 4.5 },
+                    1200: { items: 4 },
                 },
             });
         });
@@ -275,6 +275,8 @@
                 autoplay: true,
                 autoplayTimeout: 3000,
                 autoplayHoverPause: true,
+                smartSpeed: 800,
+                fluidSpeed: true,
                 margin: 0,
                 nav: false,
                 dots: false,

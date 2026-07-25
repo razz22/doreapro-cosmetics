@@ -118,7 +118,7 @@
 
                                 <div class="col-lg-7 col-md-8 mt-md-0 mt-sm-3 web-direction">
                                     <div class="details __h-100 product-cart-option-container p-0">
-                                        <h2 class="mb-4 __inline-24">{{ $product->name }}</h2>
+                                        <h1 class="mb-4 __inline-26-added">{{ $product->name }}</h1>
                                         <div class="d-flex flex-wrap align-items-center gap-3 mb-4 pro">
                                             @if($overallRating[0] !=0)
                                             <div class="star-rating me-2">
@@ -145,11 +145,11 @@
                                                 </span>
                                                 <span class="border-middle-14px"></span>
                                                @endif
-                                            <span
+                                            {{-- <span
                                                 class="font-weight-normal fs-14 font-for-tab d-inline-block font-size-sm text-body align-middle">
                                                 <span class="web-text-primary fw-semibold fw-semibold">{{ $countOrder}}</span>
                                                     {{ translate('orders') }}
-                                                </span>
+                                                </span> --}}
                                             <span class="border-middle-14px"></span>
                                             <span
                                                 class="font-weight-normal fs-14 font-for-tab d-inline-block font-size-sm text-body align-middle text-capitalize">

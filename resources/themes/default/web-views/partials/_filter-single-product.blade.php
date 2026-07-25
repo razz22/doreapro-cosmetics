@@ -41,7 +41,7 @@
             @endif
         </div>
         <div class="single-product-details">
-            <h4 class="text-center mb-1 lh-1 letter-spacing-0 fs-14 fw-bold">
+            <h4 class="mb-1 lh-1 letter-spacing-0 fs-14 fw-bold">
                 <a href="{{route('product',$product->slug)}}">
                     {{ $product['name'] }}
                 </a>
