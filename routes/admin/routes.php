@@ -353,6 +353,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
             Route::post('store', 'store')->name('store');
             Route::post('delete', 'delete')->name('delete');
             Route::post('sort-order', 'updateSortOrder')->name('sort-order');
+            Route::post('update-title', 'updateTitle')->name('update-title');
         });
     });
 

@@ -12,6 +12,29 @@
         </div>
 
         <div class="row g-3">
+            {{-- Section Title Form --}}
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">{{ translate('section_title') }}</h5>
+                    </div>
+                    <div class="card-body">
+                        <form action="{{ route('admin.bestseller.update-title') }}" method="post">
+                            @csrf
+                            <div class="form-group mb-3">
+                                <label class="form-label">{{ translate('title') }} <span class="text-danger">*</span></label>
+                                <input type="text" name="title" class="form-control"
+                                       value="{{ old('title', json_decode($bestsellerTitle->value ?? '')->title ?? translate('bestsellers')) }}"
+                                       required maxlength="255">
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                {{ translate('save') }}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
             {{-- Add Product Form --}}
             <div class="col-lg-4">
                 <div class="card h-100">

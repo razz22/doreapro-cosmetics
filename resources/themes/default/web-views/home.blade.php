@@ -282,7 +282,7 @@
                 dots: false,
                 rtl: directionFromSession,
                 responsive: {
-                    0:   { items: 1.4 },
+                    0:   { items: 1 },
                     480: { items: 2.2 },
                     768: { items: 3.1 },
                     992: { items: 4 },

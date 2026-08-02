@@ -4,7 +4,7 @@
         <div class="container">
             <div class="bestsellers-header">
                 <div>
-                    <h2 class="bestsellers-title">{{ translate('bestsellers') }}</h2>
+                    <h2 class="bestsellers-title">{{ getWebConfig(name: 'bestseller_section_title')['title'] ?? translate('bestsellers') }}</h2>
                     <a href="{{ route('products', ['page' => 1]) }}"
                        class="bestsellers-shop-now">{{ translate('shop_now') }}</a>
                 </div>

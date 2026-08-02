@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin\Promotion;
 
+use App\Contracts\Repositories\BusinessSettingRepositoryInterface;
 use App\Http\Controllers\Controller;
 use App\Models\BestsellerProduct;
 use App\Models\Product;
@@ -14,6 +15,12 @@ use Illuminate\Support\Facades\Cache;
 
 class BestsellerController extends Controller
 {
+    public function __construct(
+        private readonly BusinessSettingRepositoryInterface $businessSettingRepo,
+    )
+    {
+    }
+
     public function index(Request $request): View
     {
         $searchValue = $request->get('searchValue');
@@ -34,7 +41,21 @@ class BestsellerController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('admin-views.promotion.bestseller.index', compact('bestsellerProducts', 'products', 'searchValue'));
+        $bestsellerTitle = $this->businessSettingRepo->getFirstWhere(params: ['type' => 'bestseller_section_title']);
+
+        return view('admin-views.promotion.bestseller.index', compact('bestsellerProducts', 'products', 'searchValue', 'bestsellerTitle'));
+    }
+
+    public function updateTitle(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+        ]);
+
+        $this->businessSettingRepo->updateOrInsert(type: 'bestseller_section_title', value: json_encode(['title' => $request->title]));
+
+        ToastMagic::success(translate('Updated_successfully'));
+        return back();
     }
 
     public function store(Request $request): RedirectResponse

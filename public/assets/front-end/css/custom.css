@@ -61,7 +61,7 @@
     position: relative;
     display: block;
     width: 100%;
-    height: 720px;
+    height: 100vh;
     max-height: 720px;
 }
 
@@ -78,8 +78,8 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    -o-object-fit: contain;
-    object-fit: contain;
+    -o-object-fit: cover;
+    object-fit: cover;
     -o-object-position: center;
     object-position: center;
 }
@@ -88,13 +88,17 @@
     .hero-slide {
         height: 40vw;
         max-height: none;
+        background: #000;
+    }
+    .hero-slide-img {
+        -o-object-fit: contain;
+        object-fit: contain;
     }
 }
 
 @media (max-width: 480px) {
     .hero-slide {
         height: 45vw;
-        max-height: none;
     }
 }
 
@@ -3008,7 +3012,11 @@ body {
 }
 
 .bestsellers-carousel.owl-theme .owl-dots {
-    margin-top: 20px;
+    display: none;
+}
+
+.hero-slider.owl-theme .owl-dots {
+    display: none;
 }
 
 .bestsellers-carousel.owl-theme .owl-dots .owl-dot span {
@@ -3029,12 +3037,24 @@ body {
         font-size: 1.5rem;
     }
 
+    .bestsellers-carousel.owl-theme .owl-nav .owl-prev,
+    .bestsellers-carousel.owl-theme .owl-nav .owl-next {
+        width: 34px;
+        height: 34px;
+        font-size: 0.85rem;
+    }
+
     .bestsellers-carousel.owl-theme .owl-nav .owl-prev {
-        left: -8px;
+        left: 4px;
     }
 
     .bestsellers-carousel.owl-theme .owl-nav .owl-next {
-        right: -8px;
+        right: 4px;
+    }
+
+
+    .bestsellers-carousel.owl-theme .owl-dots .owl-dot {
+        margin: 3px;
     }
 }
 /* ===================== End Bestsellers Section ===================== */
@@ -3598,16 +3618,15 @@ body {
     opacity: 1;
 }
 
-/* Custom nav arrows — bottom right */
+/* Custom nav arrows — vertically centered over the image, at the left/right edges */
 .ig-gallery-nav {
-    display: flex;
-    gap: 8px;
-    justify-content: flex-end;
-    margin-top: 20px;
-    padding-right: 4px;
+    display: contents;
 }
 
 .ig-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
     width: 38px;
     height: 38px;
     border-radius: 50%;
@@ -3623,7 +3642,17 @@ body {
         color 0.2s,
         background 0.2s;
     flex-shrink: 0;
+    z-index: 5;
 }
+
+#ig-prev {
+    left: 12px;
+}
+
+#ig-next {
+    right: 12px;
+}
+
 .ig-nav-btn:hover {
     border-color: #1a1a1a;
     background: #1a1a1a;
@@ -4150,8 +4179,9 @@ body {
 }
 
 @media (max-width: 575px) {
-    /* Always show overlay on touch */
-    .psc-cat-overlay {
+    /* Show overlay only while the card is being touched/tapped */
+    .psc-cat-img-wrap:active .psc-cat-overlay,
+    .psc-cat-img-wrap:hover .psc-cat-overlay {
         opacity: 1;
     }
     .psc-cat-atc-btn {
