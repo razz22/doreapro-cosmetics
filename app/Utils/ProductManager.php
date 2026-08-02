@@ -368,7 +368,6 @@ class ProductManager
 
     public static function search_products($request, $name, $category = 'all', $limit = 10, $offset = 1): array
     {
-        $key = explode(' ', $name);;
         $user = Helpers::getCustomerInformation($request);
 
         $authorIds = Author::where('name', 'like', "%{$name}%")->pluck('id')->toArray();
@@ -380,17 +379,11 @@ class ProductManager
         $productListData = Product::active()->with(['rating', 'tags', 'clearanceSale' => function ($query) {
             return $query->active();
         }])
-            ->where(function ($q) use ($key) {
-                foreach ($key as $value) {
-                    $q->orWhere('name', 'like', "%{$value}%")
-                        ->orWhereHas('tags', function ($query) use ($key) {
-                            $query->where(function ($q) use ($key) {
-                                foreach ($key as $value) {
-                                    $q->where('tag', 'like', "%{$value}%");
-                                }
-                            });
-                        });
-                }
+            ->where(function ($q) use ($name) {
+                $q->where('name', 'like', "%{$name}%")
+                    ->orWhereHas('tags', function ($query) use ($name) {
+                        $query->where('tag', 'like', "%{$name}%");
+                    });
             })
             ->withCount(['wishList' => function ($query) use ($user) {
                 $query->where('customer_id', $user != 'offline' ? $user->id : '0');

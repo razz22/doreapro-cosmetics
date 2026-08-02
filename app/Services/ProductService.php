@@ -563,8 +563,10 @@ class ProductService
         $digitalFileOptions = $this->getDigitalVariationOptions(request: $request);
         $digitalFileCombinations = $this->getDigitalVariationCombinations(arrays: $digitalFileOptions);
 
+        $newName = $request['name'][array_search('en', $request['lang'])];
+
         $dataArray = [
-            'name' => $request['name'][array_search('en', $request['lang'])],
+            'name' => $newName,
             'code' => $request['code'],
             'product_type' => $request['product_type'],
             'category_ids' => json_encode($this->getCategoriesArray(request: $request)),
@@ -601,6 +603,12 @@ class ProductService
             'meta_description' => $request['meta_description'],
             'meta_image' => $request->file('meta_image') ? $this->update(dir: 'product/meta/', oldImage: $product['meta_image'], format: 'png', image: $request['meta_image']) : $product['meta_image'],
         ];
+
+        if ($newName !== $product['name']) {
+            $dataArray += [
+                'slug' => Str::slug($newName, '-') . '-' . Str::random(6),
+            ];
+        }
 
         if ($request->file('image')) {
             $dataArray += [

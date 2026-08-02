@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Promotion;
 
 use App\Http\Controllers\Controller;
+use App\Models\BusinessSetting;
 use App\Models\InstagramGalleryItem;
 use App\Traits\FileManagerTrait;
 use Devrabiul\ToastMagic\Facades\ToastMagic;
@@ -22,7 +23,8 @@ class InstagramGalleryController extends Controller
     public function index(): View
     {
         $items = InstagramGalleryItem::orderBy('sort_order')->get();
-        return view('admin-views.promotion.instagram-gallery.index', compact('items'));
+        $headerConfig = json_decode(BusinessSetting::firstWhere('type', 'instagram_gallery_header')?->value, true);
+        return view('admin-views.promotion.instagram-gallery.index', compact('items', 'headerConfig'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -46,6 +48,24 @@ class InstagramGalleryController extends Controller
 
         Cache::forget('cache_instagram_gallery_items');
         ToastMagic::success(translate('images_added_successfully'));
+        return back();
+    }
+
+    public function updateHeader(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'button_text' => 'nullable|string|max:100',
+            'button_url'  => 'nullable|url',
+        ]);
+
+        BusinessSetting::updateOrCreate(['type' => 'instagram_gallery_header'], [
+            'value' => json_encode([
+                'button_text' => $request->button_text,
+                'button_url'  => $request->button_url,
+            ]),
+        ]);
+
+        ToastMagic::success(translate('header_link_updated_successfully'));
         return back();
     }
 

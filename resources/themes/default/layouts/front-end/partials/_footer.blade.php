@@ -35,7 +35,7 @@
 
                 <div class="col-md-4 text-center">
                     <a class="d-inline-block footer-dark-logo" href="{{ route('home') }}">
-                        <img src="{{ getStorageImages(path: $web_config['web_logo'], type: 'logo') }}"
+                        <img src="{{ getStorageImages(path: $web_config['footer_logo'], type: 'logo') }}"
                              alt="{{ $web_config['company_name'] }}"/>
                     </a>
                     @if($web_config['social_media'])
@@ -68,9 +68,9 @@
                     <p class="m-0 fs-14">{{ $web_config['copyright_text'] }}</p>
                 </div>
 
-                @if(count($web_config['business_pages']->where('default_status', 0)) > 0)
-                    <div class="col-md-8 text-center text-md-end">
-                        <ul class="footer-dark-links list-unstyled d-flex flex-wrap justify-content-center justify-content-md-end mb-0">
+                <div class="col-md-8 text-center text-md-end">
+                    <ul class="footer-dark-links list-unstyled d-flex flex-wrap justify-content-center justify-content-md-end mb-0">
+                        @if(count($web_config['business_pages']->where('default_status', 0)) > 0)
                             @foreach($web_config['business_pages']->where('default_status', 0) as $businessPage)
                                 <li>
                                     <a href="{{ route('business-page.view', ['slug' => $businessPage['slug']]) }}">
@@ -78,9 +78,14 @@
                                     </a>
                                 </li>
                             @endforeach
-                        </ul>
-                    </div>
-                @endif
+                        @endif
+                        <li>
+                            <a href="{{ asset('sitemap.xml') }}" target="_blank">
+                                {{ translate('sitemap') }}
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
 

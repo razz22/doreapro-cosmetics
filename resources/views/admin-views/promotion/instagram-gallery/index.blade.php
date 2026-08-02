@@ -14,6 +14,38 @@
 
         <div class="row g-3">
 
+            {{-- Header Button Form --}}
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">{{ translate('header_button_setup') }}</h5>
+                    </div>
+                    <div class="card-body">
+                        <form action="{{ route('admin.instagram-gallery.update-header') }}" method="post">
+                            @csrf
+                            <div class="form-group mb-3">
+                                <label class="form-label fw-semibold">{{ translate('button_text') }}</label>
+                                <input type="text" name="button_text" class="form-control"
+                                       value="{{ $headerConfig['button_text'] ?? '' }}"
+                                       placeholder="{{ translate('find_us_on_social') }}">
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label fw-semibold">
+                                    {{ translate('button_link') }}
+                                    <small class="text-muted fw-normal d-block">{{ translate('this_link_is_used_for_the_header_button') }}</small>
+                                </label>
+                                <input type="url" name="button_url" class="form-control"
+                                       value="{{ $headerConfig['button_url'] ?? '' }}"
+                                       placeholder="https://www.instagram.com/yourbrand">
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fi fi-sr-disk me-1"></i> {{ translate('save') }}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
             {{-- Upload Form --}}
             <div class="col-lg-4">
                 <div class="card">
@@ -58,7 +90,7 @@
             </div>
 
             {{-- Current Items --}}
-            <div class="col-lg-8">
+            <div class="col-lg-4">
                 <div class="card">
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h5 class="mb-0">

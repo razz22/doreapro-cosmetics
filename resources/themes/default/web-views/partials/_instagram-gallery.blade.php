@@ -1,10 +1,11 @@
 @if(isset($instagramGalleryItems) && $instagramGalleryItems->count() > 0)
     <section class="ig-gallery-section">
         <div class="container">
+            @php($igHeaderConfig = getWebConfig(name: 'instagram_gallery_header'))
             <div class="ig-gallery-header">
-                <h2 class="ig-gallery-title">{{ translate('dior_you') }}</h2>
-                <a href="https://www.instagram.com" target="_blank" rel="noopener" class="ig-find-us-btn">
-                    {{ strtoupper(translate('find_us_on_social')) }}
+                {{-- <h2 class="ig-gallery-title">{{ translate('dior_you') }}</h2> --}}
+                <a href="{{ $igHeaderConfig['button_url'] ?? 'https://www.instagram.com' }}" target="_blank" rel="noopener" class="ig-find-us-btn">
+                    {{ strtoupper($igHeaderConfig['button_text'] ?? translate('find_us_on_social')) }}
                 </a>
             </div>
         </div>
@@ -17,7 +18,7 @@
                        class="ig-gallery-item">
                         <img loading="lazy"
                              src="{{ getStorageImages(path: $item->image_full_url, type: 'banner') }}"
-                             alt="{{ translate('dior_you') }}"
+                             alt=""
                              class="ig-gallery-img">
                         <div class="ig-gallery-overlay">
                             <i class="tio-instagram"></i>

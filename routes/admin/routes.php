@@ -372,6 +372,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
         Route::controller(InstagramGalleryController::class)->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('store', 'store')->name('store');
+            Route::post('update-header', 'updateHeader')->name('update-header');
             Route::post('update-url', 'updateUrl')->name('update-url');
             Route::post('update-image', 'updateImage')->name('update-image');
             Route::post('delete', 'delete')->name('delete');
