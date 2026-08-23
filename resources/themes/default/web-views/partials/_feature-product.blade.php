@@ -1,6 +1,7 @@
 @if(isset($product))
     @php($overallRating = getOverallRating($product?->reviews))
-    <div class="product-single-hover shadow-none rtl">
+    <div class="product-single-hover shadow-none rtl"
+         data-ga4-item='{{ json_encode(["item_id" => $product->id, "item_name" => $product->name, "price" => (float)getProductPriceByType(product: $product, type: "discounted_unit_price", result: "value"), "item_brand" => $product->added_by == "seller" ? ($product->seller->shop->name ?? "") : getInHouseShopConfig(key: "name"), "currency" => \App\Utils\Helpers::currency_code(), "quantity" => 1]) }}'>
         @if(getProductPriceByType(product: $product, type: 'discount', result: 'value') > 0)
             <span class="for-discount-value p-1 pl-2 pr-2 font-bold fs-13">
            <span class="direction-ltr d-block">

@@ -602,6 +602,7 @@ class WebController extends Controller
         return view(VIEW_FILE_NAMES['order_complete'], [
             'order_ids' => $orderIds,
             'isNewCustomerInSession' => $isNewCustomerInSession,
+            'ga4Orders' => Order::with('details')->whereIn('id', $orderIds)->get(),
         ]);
     }
 
@@ -616,6 +617,7 @@ class WebController extends Controller
         return view(VIEW_FILE_NAMES['order_complete'], [
             'order_ids' => $orderIds,
             'isNewCustomerInSession' => $isNewCustomerInSession,
+            'ga4Orders' => Order::with('details')->whereIn('id', $orderIds)->get(),
         ]);
     }
 

@@ -216,7 +216,8 @@
 
                                             <form class="cart add-to-cart-details-form addToCartDynamicForm" action="{{ route('cart.add') }}"
                                                   data-errormessage="{{translate('please_choose_all_the_options')}}"
-                                                  data-outofstock="{{translate('Sorry_Out_of_stock')}}.">
+                                                  data-outofstock="{{translate('Sorry_Out_of_stock')}}."
+                                                  data-ga4-item='{{ json_encode(["item_id" => $product->id, "item_name" => $product->name, "price" => (float)getProductPriceByType(product: $product, type: "discounted_unit_price", result: "value"), "item_brand" => $product->added_by == "seller" ? ($product->seller->shop->name ?? "") : getInHouseShopConfig(key: "name"), "currency" => Helpers::currency_code()]) }}'
                                                 @csrf
 
                                                 <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
@@ -1016,6 +1017,17 @@
     <script src="{{ theme_asset('assets/plugins/easyzoom/easyzoom.min.js') }}"></script>
     <script>
         'use strict';
+        @php($ga4ItemPrice = (float)getProductPriceByType(product: $product, type: 'discounted_unit_price', result: 'value'))
+        @php($ga4ItemBrand = $product->added_by == 'seller' ? ($product->seller->shop->name ?? '') : getInHouseShopConfig(key: 'name'))
+        ga4PushViewItem('{{ Helpers::currency_code() }}', {{ $ga4ItemPrice }}, [{
+            item_id: {{ $product->id }},
+            item_name: @json($product->name),
+            price: {{ $ga4ItemPrice }},
+            item_brand: @json($ga4ItemBrand),
+            currency: '{{ Helpers::currency_code() }}',
+            quantity: 1
+        }]);
+
         $(".easyzoom").each(function () {
             $(this).easyZoom();
         });

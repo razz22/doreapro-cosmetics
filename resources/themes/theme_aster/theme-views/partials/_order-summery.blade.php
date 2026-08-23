@@ -164,3 +164,26 @@
         </div>
     </div>
 </div>
+
+@if (!str_contains(request()->url(), 'checkout-payment') && $cart->count() > 0)
+    @push('script')
+        <script>
+            'use strict';
+            $(document).ready(function () {
+                if (typeof ga4PushBeginCheckout === 'function') {
+                    ga4PushBeginCheckout('{{ Helpers::currency_code() }}', {{ (float)($totalAmount - $referralAmount) }}, [
+                        @foreach ($cart as $cartItem)
+                            {
+                                item_id: {{ $cartItem['product_id'] }},
+                                item_name: @json($cartItem['name']),
+                                price: {{ (float)($cartItem['price'] - $cartItem['discount']) }},
+                                quantity: {{ (int)$cartItem['quantity'] }},
+                                currency: '{{ Helpers::currency_code() }}'
+                            },
+                        @endforeach
+                    ]);
+                }
+            });
+        </script>
+    @endpush
+@endif

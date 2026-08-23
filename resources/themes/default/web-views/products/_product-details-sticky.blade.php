@@ -4,7 +4,8 @@
     </div>
 
     <div class="container product-cart-option-container">
-        <form class="add-to-cart-sticky-form addToCartDynamicForm">
+        <form class="add-to-cart-sticky-form addToCartDynamicForm"
+              data-ga4-item='{{ json_encode(["item_id" => $productDetails->id, "item_name" => $productDetails->name, "price" => (float)getProductPriceByType(product: $productDetails, type: "discounted_unit_price", result: "value"), "item_brand" => $productDetails->added_by == "seller" ? ($productDetails->seller->shop->name ?? "") : getInHouseShopConfig(key: "name"), "currency" => \App\Utils\Helpers::currency_code()]) }}'>
             @csrf
             <input type="hidden" name="id" value="{{ $productDetails->id }}">
             <input type="hidden" name="position" value="bottom">

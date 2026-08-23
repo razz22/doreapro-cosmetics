@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ session()->get('direction') }}">
 <head>
+    <script>window.dataLayer = window.dataLayer || [];</script>
 
     <meta name="base-url" content="{{ url('/') }}">
     <meta property="og:site_name" content="{{ $web_config['company_name'] }}" />
@@ -15,6 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="robots" content="index, follow">
     <meta name="_token" content="{{ csrf_token() }}">
+    <meta name="currency-code" content="{{ \App\Utils\Helpers::currency_code() }}">
     <link rel="shortcut icon" href="{{ $web_config['fav_icon']['path'] }}"/>
 
     <link rel="stylesheet" href="{{ theme_asset('assets/css/fonts-init.css') }}"/>

@@ -58,3 +58,34 @@
         </div>
     </div>
 @endsection
+
+@push('script')
+    @if(isset($ga4Orders) && $ga4Orders->count() > 0)
+        <script>
+            'use strict';
+            $(document).ready(function () {
+                if (typeof ga4PushPurchase === 'function') {
+                    ga4PushPurchase(
+                        '{{ $ga4Orders->pluck('id')->implode('-') }}',
+                        '{{ \App\Utils\Helpers::currency_code() }}',
+                        {{ (float)$ga4Orders->sum('order_amount') }},
+                        [
+                            @foreach ($ga4Orders as $ga4Order)
+                                @foreach ($ga4Order->details as $ga4Detail)
+                                    @php($ga4Product = json_decode($ga4Detail->product_details, true))
+                                    {
+                                        item_id: {{ $ga4Detail->product_id }},
+                                        item_name: @json($ga4Product['name'] ?? ''),
+                                        price: {{ (float)($ga4Detail->price - $ga4Detail->discount) }},
+                                        quantity: {{ (int)$ga4Detail->qty }},
+                                        currency: '{{ \App\Utils\Helpers::currency_code() }}'
+                                    },
+                                @endforeach
+                            @endforeach
+                        ]
+                    );
+                }
+            });
+        </script>
+    @endif
+@endpush

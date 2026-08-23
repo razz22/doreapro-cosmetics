@@ -17,7 +17,7 @@ class CustomerService
         return [
             'f_name' => $request['f_name'],
             'l_name' => $request['l_name'],
-            'email' => $request['email'],
+            'email' => $request['email'] ?: null,
             'phone' => $request['phone'],
             'country' => $request['country'] ?? null,
             'city' => $request['city'] ?? null,

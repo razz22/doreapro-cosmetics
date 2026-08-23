@@ -98,7 +98,7 @@
 
 @media (max-width: 480px) {
     .hero-slide {
-        height: 45vw;
+        height: 38vw;
     }
 }
 
@@ -3052,7 +3052,6 @@ body {
         right: 4px;
     }
 
-
     .bestsellers-carousel.owl-theme .owl-dots .owl-dot {
         margin: 3px;
     }
@@ -4212,4 +4211,7 @@ body {
 .owl-carousel .owl-nav button.owl-next,
 .owl-carousel button.owl-dot {
     margin-right: 20px !important;
+}
+.ql-align-center {
+    text-align: center !important;
 }

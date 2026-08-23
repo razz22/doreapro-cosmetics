@@ -51,7 +51,7 @@
                                         </div>
                                         <div class="cz-product-gallery-icons">
                                             <div class="d-flex flex-column gap-12px pt-3">
-                                                @if($product->product_type == "physical")
+                                                {{-- @if($product->product_type == "physical")
                                                 <div class="bg-white btn-circle border" style="--size: 35px" data-toggle="tooltip" title="{{ translate('Physical_Product') }}" data-placement="left">
                                                     <img class="h-16px aspect-1 svg" src="{{theme_asset(path: "public/assets/front-end/img/icons/physical-product.svg")}}" alt="">
                                                 </div>
@@ -59,7 +59,7 @@
                                                     <div class="bg-white btn-circle border" style="--size: 35px" data-toggle="tooltip" title="{{ translate('Digital_Product') }}" data-placement="left">
                                                         <img class="h-16px aspect-1 svg" src="{{theme_asset(path: "public/assets/front-end/img/icons/digital-product.svg")}}" alt="">
                                                     </div>
-                                                @endif
+                                                @endif --}}
                                                 <button type="button" data-product-id="{{ $product['id'] }}"
                                                     class="btn __text-18px border position-static rounded-circle wishList-pos-btn d-sm-none product-action-add-wishlist">
                                                     <i class="fa {{($wishlistStatus == 1?'fa-heart':'fa-heart-o') }} wishlist_icon_{{ $product['id'] }} web-text-primary"
@@ -207,7 +207,8 @@
                                             </div>
                                         @endif
 
-                                        <form class="addToCartDynamicForm add-to-cart-details-form d-flex flex-column gap-4">
+                                        <form class="addToCartDynamicForm add-to-cart-details-form d-flex flex-column gap-4"
+                                              data-ga4-item='{{ json_encode(["item_id" => $product->id, "item_name" => $product->name, "price" => (float)getProductPriceByType(product: $product, type: "discounted_unit_price", result: "value"), "item_brand" => $product->added_by == "seller" ? ($product->seller->shop->name ?? "") : getInHouseShopConfig(key: "name"), "currency" => \App\Utils\Helpers::currency_code()]) }}'>
 
                                             <div class="">
                                                 <h3 class="font-weight-normal text-accent d-flex align-items-end gap-2 mb-0">
@@ -1069,6 +1070,19 @@
 @endsection
 
 @push('script')
+    <script>
+        'use strict';
+        @php($ga4ItemPrice = (float)getProductPriceByType(product: $product, type: 'discounted_unit_price', result: 'value'))
+        @php($ga4ItemBrand = $product->added_by == 'seller' ? ($product->seller->shop->name ?? '') : getInHouseShopConfig(key: 'name'))
+        ga4PushViewItem('{{ \App\Utils\Helpers::currency_code() }}', {{ $ga4ItemPrice }}, [{
+            item_id: {{ $product->id }},
+            item_name: @json($product->name),
+            price: {{ $ga4ItemPrice }},
+            item_brand: @json($ga4ItemBrand),
+            currency: '{{ \App\Utils\Helpers::currency_code() }}',
+            quantity: 1
+        }]);
+    </script>
     <script>
         $(document).on('change', 'input[name="color"]', function() {
             const selectedColor = $(this).val();

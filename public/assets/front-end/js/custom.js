@@ -1175,6 +1175,23 @@ function addToCart(
 
                     $(".close-quick-view-modal").click();
 
+                    if (typeof ga4PushAddToCart === "function") {
+                        let ga4Item = $(formSelector).data("ga4-item");
+                        if (ga4Item) {
+                            let ga4Qty = parseInt($(formSelector).find('[name="quantity"]').val()) || 1;
+                            let ga4Currency = ga4Item.currency || $('meta[name="currency-code"]').attr("content");
+                            let ga4Price = parseFloat(ga4Item.price) || 0;
+                            ga4PushAddToCart(ga4Currency, ga4Price * ga4Qty, [{
+                                item_id: ga4Item.item_id,
+                                item_name: ga4Item.item_name,
+                                price: ga4Price,
+                                item_brand: ga4Item.item_brand,
+                                currency: ga4Currency,
+                                quantity: ga4Qty
+                            }]);
+                        }
+                    }
+
                     if (
                         redirectToCheckoutValue === "true" &&
                         response.redirect_to_url
@@ -1745,7 +1762,7 @@ function updateCartQuantity(cart_id, product_id, action, event) {
     let segment = segment_array[segment_array.length - 1];
 
     if (cart_quantity_of.val() > cart_quantity_of.data("current-stock")) {
-        cartItemRemoveFunction(remove_url, token, cart_id, segment);
+        cartItemRemoveFunction(remove_url, token, cart_id, segment, product_id);
         return false;
     }
 
@@ -1759,7 +1776,7 @@ function updateCartQuantity(cart_id, product_id, action, event) {
         cart_quantity_of.val() == cart_quantity_of.data("min") &&
         event == "minus"
     ) {
-        cartItemRemoveFunction(remove_url, token, cart_id, segment);
+        cartItemRemoveFunction(remove_url, token, cart_id, segment, product_id);
     } else {
         if (cart_quantity_of.val() < cart_quantity_of.data("min")) {
             let min_value = cart_quantity_of.data("min");
@@ -1854,7 +1871,12 @@ function updateCartQuantity(cart_id, product_id, action, event) {
     }
 }
 
-function cartItemRemoveFunction(remove_url, token, cart_id, segment) {
+function cartItemRemoveFunction(remove_url, token, cart_id, segment, productId) {
+    let ga4Qty = parseInt($(`.cartQuantity${cart_id}`).val()) || 0;
+    let ga4PriceText = $(`.discount_price_of_${cart_id}`).text();
+    let ga4Price = parseFloat((ga4PriceText || "").replace(/[^0-9.]/g, "")) || 0;
+    let ga4Currency = $('meta[name="currency-code"]').attr("content");
+
     $.post(
         remove_url,
         {
@@ -1867,6 +1889,16 @@ function cartItemRemoveFunction(remove_url, token, cart_id, segment) {
                 CloseButton: true,
                 ProgressBar: true,
             });
+
+            if (typeof ga4PushRemoveFromCart === "function" && productId) {
+                ga4PushRemoveFromCart(ga4Currency, ga4Price * ga4Qty, [{
+                    item_id: productId,
+                    price: ga4Price,
+                    currency: ga4Currency,
+                    quantity: ga4Qty
+                }]);
+            }
+
             getUpdateProductAddUpdateCartBtn(response);
             if (
                 segment === "shop-cart" ||

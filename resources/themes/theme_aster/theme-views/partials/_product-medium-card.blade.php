@@ -1,6 +1,7 @@
 @php use App\Utils\Helpers;use App\Utils\ProductManager;use Illuminate\Support\Str; @endphp
 @php($overallRating = $product?->reviews ? getOverallRating($product?->reviews) : 0)
-<div class="product d-flex flex-column gap-3 get-view-by-onclick" data-link="{{route('product',$product->slug)}}">
+<div class="product d-flex flex-column gap-3 get-view-by-onclick" data-link="{{route('product',$product->slug)}}"
+     data-ga4-item='{{ json_encode(["item_id" => $product->id, "item_name" => $product->name, "price" => (float)getProductPriceByType(product: $product, type: "discounted_unit_price", result: "value"), "item_brand" => $product->added_by == "seller" ? ($product->seller->shop->name ?? "") : getInHouseShopConfig(key: "name"), "currency" => Helpers::currency_code(), "quantity" => 1]) }}'
     @if(getProductPriceByType(product: $product, type: 'discount', result: 'value') > 0)
         <span class="discount-badge">
             <span>

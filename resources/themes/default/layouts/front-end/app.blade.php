@@ -2,10 +2,13 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ session()->get('direction') ?? 'ltr' }}">
 
 <head>
+    <script>window.dataLayer = window.dataLayer || [];</script>
+
     <meta charset="utf-8">
     <title>@yield('title')</title>
     <meta name="_token" content="{{csrf_token()}}">
     <meta name="robots" content="index, follow">
+    <meta name="currency-code" content="{{ \App\Utils\Helpers::currency_code() }}">
     <meta property="og:site_name" content="{{ $web_config['company_name'] }}" />
 
     <meta name="google-site-verification" content="{{getWebConfig('google_search_console_code')}}">
@@ -216,6 +219,7 @@
 <script src="{{ theme_asset(path: 'public/assets/front-end/js/sweet_alert.js') }}"></script>
 <script src="{{ theme_asset(path: "public/assets/back-end/js/toastr.js") }}"></script>
 <script src="{{ theme_asset(path: 'public/assets/front-end/js/custom.js') }}"></script>
+<script src="{{ theme_asset(path: 'public/assets/front-end/js/ecommerce-datalayer.js') }}"></script>
 <script src="{{ theme_asset(path: 'public/assets/front-end/js/seller-filter.js') }}"></script>
 
 <script src="{{ dynamicAsset(path: 'public/assets/backend/libs/intl-tel-input/js/intlTelInput.js') }}"></script>
